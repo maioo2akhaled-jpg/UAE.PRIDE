@@ -1,0 +1,428 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--uae-green:#00732F;--uae-red:#FF0000;--uae-black:#000;--uae-white:#fff;
+--gold:#C9A84C;--sky:#1B6CA8;--desert:#E8B86D;--dune:#F5DEB3;
+}
+body{font-family:'Tajawal',sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary)}
+
+.lesson-wrap{max-width:680px;margin:0 auto;padding:0 0 3rem}
+
+.hero{position:relative;background:linear-gradient(135deg,#00732F 0%,#00732F 25%,#fff 25%,#fff 50%,#000 50%,#000 75%,#FF0000 75%);min-height:180px;border-radius:var(--border-radius-lg);overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.55)}
+.hero-inner{position:relative;z-index:1;text-align:center;padding:2rem 1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:26px;color:#fff;letter-spacing:0.5px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.hero p{color:rgba(255,255,255,0.85);font-size:14px;margin-top:8px}
+.grade-badge{display:inline-block;background:var(--gold);color:#2a1a00;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:10px}
+
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.25rem 1.5rem;margin-bottom:1rem}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.section-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.section-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+
+.hook-box{background:linear-gradient(135deg,#E8F5E9,#E3F2FD);border:1.5px solid #00732F;border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem;text-align:center}
+.hook-box p{font-size:20px;font-weight:700;color:#00732F;line-height:1.4}
+.hook-box small{font-size:13px;color:#444;margin-top:6px;display:block}
+
+.landmark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1rem 0}
+.landmark-card{border-radius:var(--border-radius-md);overflow:hidden;border:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:transform 0.2s}
+.landmark-card:hover{transform:translateY(-2px)}
+.lm-visual{height:80px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.lm-info{padding:6px 8px;background:var(--color-background-primary)}
+.lm-name{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.lm-city{font-size:10px;color:var(--color-text-secondary)}
+
+.innovation-tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.itab{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all 0.2s}
+.itab.active{background:#00732F;color:#fff;border-color:#00732F}
+.inno-panel{display:none}
+.inno-panel.active{display:block}
+
+.inno-card{border-radius:var(--border-radius-md);padding:1rem;margin-bottom:10px;border-left:4px solid}
+.inno-card.solar{background:#FFF8E1;border-color:#F9A825}
+.inno-card.space{background:#E8EAF6;border-color:#3F51B5}
+.inno-card.smart{background:#E0F2F1;border-color:#00796B}
+.inno-card h3{font-size:14px;font-weight:500;margin-bottom:6px}
+.inno-card p{font-size:13px;color:#444;line-height:1.6}
+.fact-pill{display:inline-block;font-size:11px;padding:2px 10px;border-radius:12px;margin-top:8px;font-weight:500}
+.fp-solar{background:#FFE082;color:#5D4037}
+.fp-space{background:#C5CAE9;color:#1A237E}
+.fp-smart{background:#B2EBF2;color:#004D40}
+
+.quiz-q{margin-bottom:1.25rem}
+.quiz-q p{font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)}
+.quiz-options{display:flex;flex-direction:column;gap:6px}
+.qopt{padding:10px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;transition:all 0.2s;background:var(--color-background-primary);color:var(--color-text-primary);text-align:left}
+.qopt:hover{background:var(--color-background-secondary)}
+.qopt.correct{background:#E8F5E9;border-color:#00732F;color:#00732F}
+.qopt.wrong{background:#FFEBEE;border-color:#C62828;color:#C62828}
+.qopt.reveal{background:#E8F5E9;border-color:#00732F;color:#00732F}
+.quiz-feedback{font-size:12px;margin-top:6px;padding:8px;border-radius:var(--border-radius-md);display:none}
+.qf-correct{background:#E8F5E9;color:#1B5E20;display:block}
+.qf-wrong{background:#FFEBEE;color:#B71C1C;display:block}
+
+.tps-area{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin-top:10px}
+.tps-area textarea{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:13px;font-family:'Tajawal',sans-serif;resize:vertical;min-height:80px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.tps-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+
+.steps{display:flex;gap:8px;margin:10px 0}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step-text{font-size:13px;color:var(--color-text-secondary);padding-top:6px;line-height:1.5}
+
+.design-city{border:2px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;background:var(--color-background-secondary)}
+.city-builder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.feature-toggle{padding:10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:12px;cursor:pointer;transition:all 0.2s;background:var(--color-background-primary);display:flex;align-items:center;gap:8px}
+.feature-toggle.selected{border-color:#00732F;background:#E8F5E9;color:#00732F}
+.city-preview{min-height:100px;border-radius:var(--border-radius-md);background:linear-gradient(180deg,#87CEEB 0%,#87CEEB 50%,#DEB887 50%);margin-top:1rem;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.city-buildings{display:flex;align-items:flex-end;gap:4px}
+.bldg{border-radius:2px 2px 0 0;transition:all 0.4s}
+
+.reflection-box{background:linear-gradient(135deg,#00732F 0%,#1B6CA8 100%);border-radius:var(--border-radius-lg);padding:1.5rem;text-align:center;color:#fff}
+.reflection-box h2{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;line-height:1.4}
+.reflection-box p{font-size:13px;opacity:0.9;line-height:1.7;margin-bottom:1rem}
+.reflection-box textarea{width:100%;border:1.5px solid rgba(255,255,255,0.4);border-radius:var(--border-radius-md);padding:10px;font-size:13px;font-family:'Tajawal',sans-serif;resize:vertical;min-height:80px;background:rgba(255,255,255,0.15);color:#fff;margin-top:6px}
+.reflection-box textarea::placeholder{color:rgba(255,255,255,0.6)}
+.submit-btn{background:var(--gold);color:#2a1a00;border:none;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;font-family:'Tajawal',sans-serif;transition:transform 0.2s}
+.submit-btn:hover{transform:scale(1.04)}
+.pledge-result{display:none;background:rgba(255,255,255,0.15);border-radius:var(--border-radius-md);padding:1rem;margin-top:1rem;font-size:13px;line-height:1.7}
+
+.flag-mini{display:flex;height:24px;width:48px;border-radius:3px;overflow:hidden;flex-shrink:0}
+.flag-red{background:#FF0000;width:25%}
+.flag-stripes{display:flex;flex-direction:column;width:75%}
+.flag-green{background:#00732F;flex:1}
+.flag-white{background:#fff;flex:1}
+.flag-black{background:#000;flex:1}
+
+.progress-bar{height:6px;background:var(--color-background-secondary);border-radius:3px;margin-bottom:1rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#00732F,#1B6CA8);border-radius:3px;transition:width 0.4s}
+
+.nav-dots{display:flex;gap:6px;justify-content:center;margin-bottom:1rem}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary);transition:all 0.2s;cursor:pointer}
+.ndot.active{background:#00732F;width:20px;border-radius:4px}
+</style>
+
+<div class="lesson-wrap">
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="grade-badge">Grade 6–7 · Science & Identity</div>
+    <h1>UAE: Pride, Science & the Future</h1>
+    <p>Explore how innovation shapes our nation</p>
+  </div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+
+<div class="section" id="sec-hook">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF3E0">🌟</div>
+    <div><div class="section-title">Opening Hook</div><div class="section-sub">Think about this before we begin</div></div>
+  </div>
+  <div class="hook-box">
+    <p>"What makes you proud to live in the UAE?"</p>
+    <small>Think for 30 seconds, then share with a partner</small>
+  </div>
+  <div class="tps-area">
+    <div class="tps-label">Write your first thoughts here:</div>
+    <textarea id="hookText" placeholder="I feel proud because..."></textarea>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap" id="pride-chips"></div>
+  <script>
+    const chips=[["🏗️ Architecture","#E3F2FD"],["🚀 Innovation","#EDE7F6"],["🌍 Unity","#E8F5E9"],["🛡️ Safety","#FFF3E0"],["🔬 Science","#E0F2F1"],["🌱 Sustainability","#F1F8E9"]];
+    const cc=document.getElementById('pride-chips');
+    chips.forEach(([l,bg])=>{const d=document.createElement('span');d.textContent=l;d.style.cssText=`background:${bg};padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);transition:all 0.2s`;d.onclick=()=>{const t=document.getElementById('hookText');t.value+=(t.value?', ':'')+l;d.style.fontWeight='700'};cc.appendChild(d)});
+  </script>
+</div>
+
+<div class="section" id="sec-landmarks">
+  <div class="section-header">
+    <div class="section-icon" style="background:#E8F5E9">🗺️</div>
+    <div><div class="section-title">The UAE — Our Home</div><div class="section-sub">Click each landmark to learn more</div></div>
+  </div>
+  <div class="landmark-grid">
+    <div class="landmark-card" onclick="showLM(0)">
+      <div class="lm-visual" style="background:#E3F2FD">🗼</div>
+      <div class="lm-info"><div class="lm-name">Burj Khalifa</div><div class="lm-city">Dubai</div></div>
+    </div>
+    <div class="landmark-card" onclick="showLM(1)">
+      <div class="lm-visual" style="background:#FFF8E1">🕌</div>
+      <div class="lm-info"><div class="lm-name">Sheikh Zayed Grand Mosque</div><div class="lm-city">Abu Dhabi</div></div>
+    </div>
+    <div class="landmark-card" onclick="showLM(2)">
+      <div class="lm-visual" style="background:#E8F5E9">🌊</div>
+      <div class="lm-info"><div class="lm-name">Palm Jumeirah</div><div class="lm-city">Dubai</div></div>
+    </div>
+    <div class="landmark-card" onclick="showLM(3)">
+      <div class="lm-visual" style="background:#E0F2F1">☀️</div>
+      <div class="lm-info"><div class="lm-name">Mohammed bin Rashid Solar Park</div><div class="lm-city">Dubai</div></div>
+    </div>
+    <div class="landmark-card" onclick="showLM(4)">
+      <div class="lm-visual" style="background:#EDE7F6">🔭</div>
+      <div class="lm-info"><div class="lm-name">Al Amal (Hope Probe)</div><div class="lm-city">UAE Space</div></div>
+    </div>
+    <div class="landmark-card" onclick="showLM(5)">
+      <div class="lm-visual" style="background:#FCE4EC">🏛️</div>
+      <div class="lm-info"><div class="lm-name">Heart of Sharjah</div><div class="lm-city">Sharjah</div></div>
+    </div>
+  </div>
+  <div id="lm-detail" style="display:none;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;color:var(--color-text-primary);line-height:1.6;margin-top:6px"></div>
+  <script>
+    const lmData=[
+      {name:"Burj Khalifa, Dubai",desc:"Standing at 828 metres, it is the world's tallest building. It uses a cutting-edge 'buttressed core' structural system inspired by a desert flower. It houses smart glass, energy-efficient systems, and a condensation water collection system."},
+      {name:"Sheikh Zayed Grand Mosque, Abu Dhabi",desc:"One of the largest mosques in the world, it holds 7 chandeliers with Swarovski crystals and the world's largest hand-knotted carpet. It represents the UAE's commitment to art, culture, and unity."},
+      {name:"Palm Jumeirah, Dubai",desc:"An artificial archipelago built by land reclamation, it is a feat of modern engineering. It uses GPS technology and millions of tonnes of sand and rock, demonstrating UAE's ambition to reshape geography itself."},
+      {name:"Mohammed bin Rashid Solar Park, Dubai",desc:"One of the largest single-site solar parks in the world with planned capacity of 5,000 MW by 2030. It supports the UAE's goal of generating 44% of energy from clean sources — a model for a sustainable future."},
+      {name:"Al Amal — Hope Probe",desc:"Launched in 2020, the Hope Probe became the first Arab interplanetary mission when it reached Mars in 2021. Built in just 6 years by Emirati engineers, it sends climate data about Mars back to Earth for the whole world to use."},
+      {name:"Heart of Sharjah",desc:"A preserved historic district in Sharjah being restored to its 1950s appearance. Sharjah is the UAE's cultural capital, showing that innovation and heritage go hand in hand for a proud nation."}
+    ];
+    function showLM(i){const d=document.getElementById('lm-detail');d.style.display='block';d.innerHTML=`<strong>${lmData[i].name}</strong><br>${lmData[i].desc}`}
+  </script>
+</div>
+
+<div class="section" id="sec-inno">
+  <div class="section-header">
+    <div class="section-icon" style="background:#E0F2F1">🔬</div>
+    <div><div class="section-title">UAE + Science = Future</div><div class="section-sub">Explore three areas of UAE innovation</div></div>
+  </div>
+  <div class="innovation-tabs">
+    <div class="itab active" onclick="switchTab('solar',this)">☀️ Renewable Energy</div>
+    <div class="itab" onclick="switchTab('space',this)">🚀 Space Exploration</div>
+    <div class="itab" onclick="switchTab('smart',this)">🏙️ Smart Cities</div>
+  </div>
+  <div class="inno-panel active" id="panel-solar">
+    <div class="inno-card solar">
+      <h3>Solar Energy & Sustainability</h3>
+      <p>The UAE is one of the sunniest countries on Earth — and it uses that power! The Noor Abu Dhabi solar plant is one of the world's largest, powering 90,000 homes with clean energy. Masdar City in Abu Dhabi is being built as a zero-carbon, zero-waste smart city — a blueprint for the future of sustainable living.</p>
+      <span class="fact-pill fp-solar">🌞 UAE aims for 44% clean energy by 2050</span>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;margin-top:10px">
+      <strong style="font-size:12px;color:var(--color-text-secondary)">CONNECTION TO SCIENCE CLASS:</strong>
+      <p style="margin-top:6px;color:var(--color-text-primary);line-height:1.7">Solar cells convert light energy → electrical energy (Physics). Reducing carbon emissions helps ecosystems (Biology). Engineering solar panels uses materials science (Chemistry).</p>
+    </div>
+  </div>
+  <div class="inno-panel" id="panel-space">
+    <div class="inno-card space">
+      <h3>UAE Mars Mission — Al Amal</h3>
+      <p>In 2021, the UAE became the 5th entity ever to reach Mars orbit. The Hope Probe studies the Martian atmosphere and weather, sharing all its data freely with scientists worldwide. This mission was led by Emirati engineers — many of them young, and many of them women.</p>
+      <span class="fact-pill fp-space">🔭 Built in just 6 years by UAE engineers</span>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;margin-top:10px">
+      <strong style="font-size:12px;color:var(--color-text-secondary)">WHY IT MATTERS:</strong>
+      <p style="margin-top:6px;color:var(--color-text-primary);line-height:1.7">The UAE's space programme is building a generation of scientists and engineers. By 2117, the UAE has a bold vision: establish the first human settlement on Mars. That future scientist could be YOU.</p>
+    </div>
+  </div>
+  <div class="inno-panel" id="panel-smart">
+    <div class="inno-card smart">
+      <h3>Smart Cities & Technology</h3>
+      <p>Dubai has one of the world's most advanced e-government systems — residents can access over 5,000 government services on a phone. Self-driving taxis, AI-powered hospitals, drone delivery, and paperless services are already part of life in the UAE. Abu Dhabi's Masdar Institute trains the next generation of clean energy scientists.</p>
+      <span class="fact-pill fp-smart">🏙️ UAE ranks in top 10 global smart city indexes</span>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;margin-top:10px">
+      <strong style="font-size:12px;color:var(--color-text-secondary)">YOUR FUTURE CITY:</strong>
+      <p style="margin-top:6px;color:var(--color-text-primary);line-height:1.7">Imagine AI systems that predict hospital needs before an emergency. Roads that charge electric cars as you drive. Buildings that generate more energy than they use. The UAE is already working on all of these.</p>
+    </div>
+  </div>
+  <script>
+    function switchTab(id,el){
+      document.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.inno-panel').forEach(p=>p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('panel-'+id).classList.add('active');
+    }
+  </script>
+</div>
+
+<div class="section" id="sec-quiz">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF3E0">❓</div>
+    <div><div class="section-title">Quick Check — UAE Achievements</div><div class="section-sub">Choose the best answer for each question</div></div>
+  </div>
+  <div id="quiz-container"></div>
+  <div id="quiz-score" style="display:none;text-align:center;padding:12px;background:#E8F5E9;border-radius:var(--border-radius-md);font-weight:500;color:#00732F;margin-top:10px"></div>
+  <script>
+    const questions=[
+      {q:"What was the name of the UAE's Mars mission?",opts:["Al Noor","Al Amal (Hope)","Al Majd","Al Falak"],ans:1,fb:"Al Amal means 'hope' in Arabic — a perfect name for a mission that inspired the whole Arab world!"},
+      {q:"Which city in the UAE is home to the world's tallest building?",opts:["Abu Dhabi","Sharjah","Ajman","Dubai"],ans:3,fb:"The Burj Khalifa in Dubai stands at 828m and remains the world's tallest building since 2010."},
+      {q:"What percentage of clean energy does the UAE aim to produce by 2050?",opts:["10%","25%","44%","60%"],ans:2,fb:"The UAE Energy Strategy 2050 targets 44% clean and renewable energy — one of the most ambitious targets in the region!"},
+      {q:"What does Masdar City in Abu Dhabi aim to be?",opts:["The tallest city","A zero-carbon, zero-waste smart city","An underwater city","A city on the moon"],ans:1,fb:"Masdar City is designed as a model sustainable city — zero carbon emissions, zero waste, and powered entirely by renewable energy."}
+    ];
+    let answered=Array(questions.length).fill(false);
+    const qc=document.getElementById('quiz-container');
+    questions.forEach((q,qi)=>{
+      const div=document.createElement('div');div.className='quiz-q';
+      div.innerHTML=`<p>${qi+1}. ${q.q}</p><div class="quiz-options">${q.opts.map((o,oi)=>`<button class="qopt" onclick="answerQ(${qi},${oi},this)">${o}</button>`).join('')}</div><div class="quiz-feedback" id="fb-${qi}"></div>`;
+      qc.appendChild(div);
+    });
+    function answerQ(qi,oi,btn){
+      if(answered[qi])return;
+      answered[qi]=true;
+      const opts=btn.parentElement.querySelectorAll('.qopt');
+      opts.forEach(o=>o.disabled=true);
+      const q=questions[qi];
+      const fb=document.getElementById('fb-'+qi);
+      if(oi===q.ans){btn.classList.add('correct');fb.textContent='✓ Correct! '+q.fb;fb.className='quiz-feedback qf-correct';}
+      else{btn.classList.add('wrong');opts[q.ans].classList.add('reveal');fb.textContent='Not quite. '+q.fb;fb.className='quiz-feedback qf-wrong';}
+      if(answered.every(a=>a)){
+        const score=answered.filter((_,i)=>{const btns=qc.querySelectorAll('.quiz-q')[i].querySelectorAll('.qopt');return Array.from(btns).find(b=>b.classList.contains('correct'))}).length;
+        const sd=document.getElementById('quiz-score');sd.style.display='block';
+        sd.textContent=`You scored ${score}/${questions.length} — ${score===4?'Excellent! You know your UAE!':score>=2?'Good work! Keep exploring!':'Keep learning — every expert starts somewhere!'}`;
+      }
+      updateProgress();
+    }
+  </script>
+</div>
+
+<div class="section" id="sec-tps">
+  <div class="section-header">
+    <div class="section-icon" style="background:#E8EAF6">💬</div>
+    <div><div class="section-title">Think–Pair–Share</div><div class="section-sub">Discuss with a partner, then write your ideas</div></div>
+  </div>
+  <div style="background:#E8F5E9;border-radius:var(--border-radius-md);padding:12px;margin-bottom:12px">
+    <p style="font-size:15px;font-weight:500;color:#00732F;text-align:center">"How can science make the UAE even better in the future?"</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+    <div class="steps"><div class="step-dot" style="background:#E8F5E9;color:#00732F;font-size:13px">1</div><div class="step-text"><strong>Think</strong> — 1 minute alone. What science topics excite you most?</div></div>
+    <div class="steps"><div class="step-dot" style="background:#E3F2FD;color:#1565C0;font-size:13px">2</div><div class="step-text"><strong>Pair</strong> — Share your idea with a classmate. What do they think?</div></div>
+    <div class="steps"><div class="step-dot" style="background:#FFF3E0;color:#E65100;font-size:13px">3</div><div class="step-text"><strong>Share</strong> — Write your best combined idea below.</div></div>
+  </div>
+  <div class="tps-area">
+    <div class="tps-label">Our best idea for using science to improve the UAE:</div>
+    <textarea id="tpsText" placeholder="We think science could help the UAE by..."></textarea>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap" id="tps-starters"></div>
+  <script>
+    const starters=["🌊 Desalination","🤖 AI hospitals","🌱 Desert farming","🚊 Hyperloop","♻️ Zero waste","🌬️ Wind energy","🐠 Reef restoration"];
+    const ts=document.getElementById('tps-starters');
+    starters.forEach(s=>{const b=document.createElement('span');b.textContent=s;b.style.cssText='background:var(--color-background-secondary);padding:5px 12px;border-radius:20px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary)';b.onclick=()=>{const t=document.getElementById('tpsText');t.value+=(t.value?'\n':'')+s+': ';b.style.background='#E8F5E9';b.style.borderColor='#00732F'};ts.appendChild(b)});
+  </script>
+</div>
+
+<div class="section" id="sec-design">
+  <div class="section-header">
+    <div class="section-icon" style="background:#E8F5E9">🏙️</div>
+    <div><div class="section-title">Creative Task: Design a Future UAE City</div><div class="section-sub">Choose features, then describe your city</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px">You are an urban planner in 2075. Design a UAE city powered entirely by science. Select the features you want to include:</p>
+  <div class="city-builder" id="cityFeatures">
+    <div class="feature-toggle" onclick="toggleFeature(this,'☀️ Solar panels')">☀️ Solar rooftops</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🌿 Vertical farms')">🌿 Vertical farms</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🚇 Hyperloop transit')">🚇 Hyperloop transit</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🤖 AI city manager')">🤖 AI city systems</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'💧 Water recycling')">💧 Smart water recycling</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🌊 Ocean energy')">🌊 Ocean wave energy</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🏥 AI hospitals')">🏥 AI-powered hospitals</div>
+    <div class="feature-toggle" onclick="toggleFeature(this,'🌱 Zero-waste systems')">🌱 Zero-waste systems</div>
+  </div>
+  <div class="city-preview" id="cityPreview">
+    <div class="city-buildings" id="cityBuildings">
+      <div class="bldg" style="width:20px;height:40px;background:#888;opacity:0.4"></div>
+      <div class="bldg" style="width:14px;height:60px;background:#888;opacity:0.4"></div>
+      <div class="bldg" style="width:18px;height:80px;background:#888;opacity:0.4"></div>
+      <div class="bldg" style="width:22px;height:50px;background:#888;opacity:0.4"></div>
+      <div class="bldg" style="width:16px;height:70px;background:#888;opacity:0.4"></div>
+    </div>
+  </div>
+  <div class="tps-area" style="margin-top:12px">
+    <div class="tps-label">Name your city and describe what makes it special:</div>
+    <textarea id="cityDesc" placeholder="My city is called... It is special because... The science I used includes..."></textarea>
+  </div>
+  <script>
+    let selected=[];
+    const colors=['#00732F','#1B6CA8','#9C27B0','#E65100','#00796B','#1565C0','#558B2F','#AD1457'];
+    function toggleFeature(el,name){
+      el.classList.toggle('selected');
+      const idx=selected.indexOf(name);
+      if(idx>-1)selected.splice(idx,1);else selected.push(name);
+      updateCity();
+    }
+    function updateCity(){
+      const bs=document.getElementById('cityBuildings');
+      bs.innerHTML='';
+      const count=Math.max(4,selected.length*1.5|0);
+      for(let i=0;i<count;i++){
+        const d=document.createElement('div');
+        const h=40+Math.random()*60;
+        const w=12+Math.random()*14;
+        d.className='bldg';
+        d.style.cssText=`width:${w}px;height:${h}px;background:${selected.length>0?colors[i%colors.length]:'#888'};opacity:${selected.length>0?0.85:0.3}`;
+        bs.appendChild(d);
+      }
+    }
+  </script>
+</div>
+
+<div class="section" id="sec-opinion">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF8E1">⭐</div>
+    <div><div class="section-title">Your Opinion Matters</div><div class="section-sub">Tap your answer — there is no wrong choice</div></div>
+  </div>
+  <div id="opinContainer"></div>
+  <script>
+    const opinions=[
+      {q:"Which UAE achievement makes you most proud?",opts:["🚀 Mars Mission","☀️ Solar Energy","🏙️ Smart Cities","🌐 Global Peace Role"]},
+      {q:"Which career would you most like to pursue to help the UAE?",opts:["👩‍🔬 Scientist","👷 Engineer","🌱 Environmentalist","💻 Tech developer"]},
+      {q:"How important is it for young people to learn about science?",opts:["Extremely important","Very important","Somewhat important","Not sure yet"]}
+    ];
+    const oc=document.getElementById('opinContainer');
+    opinions.forEach((op,oi)=>{
+      const d=document.createElement('div');d.style.marginBottom='1rem';
+      d.innerHTML=`<p style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary)">${oi+1}. ${op.q}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${op.opts.map((o,i)=>`<button class="qopt" style="text-align:left" onclick="pickOpinion(${oi},${i},this)">${o}</button>`).join('')}</div>`;
+      oc.appendChild(d);
+    });
+    function pickOpinion(qi,oi,btn){
+      const btns=btn.parentElement.querySelectorAll('.qopt');
+      btns.forEach(b=>{b.classList.remove('correct');b.style.background='';b.style.color=''});
+      btn.classList.add('correct');
+      updateProgress();
+    }
+  </script>
+</div>
+
+<div class="section" id="sec-reflect">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FCE4EC">💡</div>
+    <div><div class="section-title">Short Reflection</div><div class="section-sub">Think about your own role</div></div>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin-bottom:1rem">
+    <p style="font-size:14px;line-height:1.7;color:var(--color-text-primary)">The UAE was built by people who dared to dream big. Sheikh Zayed said: <em>"Youth is the real wealth of any nation."</em> Whether you are Emirati or a resident from another country, <strong>you are part of this story.</strong></p>
+  </div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px">How can YOU show pride as a young person in the UAE? Tick what applies to you:</p>
+  <div id="reflectChecks" style="display:flex;flex-direction:column;gap:8px"></div>
+  <script>
+    const checks=["Study science, maths, and technology hard","Respect and protect the environment","Learn about UAE history and culture","Help my community and care for others","Be curious — ask questions and explore","Use technology responsibly and creatively","Represent the UAE with pride wherever I go"];
+    const rc=document.getElementById('reflectChecks');
+    checks.forEach(c=>{const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);cursor:pointer;background:var(--color-background-primary);transition:all 0.2s';d.innerHTML=`<div style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--color-border-secondary);flex-shrink:0" class="chk-box"></div><span style="font-size:13px;color:var(--color-text-primary)">${c}</span>`;d.onclick=()=>{const box=d.querySelector('.chk-box');const checked=box.style.background==='#00732F';box.style.background=checked?'':'#00732F';box.style.borderColor=checked?'var(--color-border-secondary)':'#00732F';box.innerHTML=checked?'':'<svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="white" stroke-width="2"/></svg>';d.style.background=checked?'var(--color-background-primary)':'#E8F5E9';d.style.borderColor=checked?'var(--color-border-tertiary)':'#00732F';};rc.appendChild(d)});
+  </script>
+</div>
+
+<div class="reflection-box" id="sec-final">
+  <h2>Final Reflection</h2>
+  <p>"How can I contribute to the UAE's future through science and innovation?"<br>Write your personal commitment below.</p>
+  <textarea id="finalReflect" placeholder="I will contribute to the UAE's future by..."></textarea>
+  <br>
+  <button class="submit-btn" onclick="submitPledge()">Submit My Pledge ✦</button>
+  <div class="pledge-result" id="pledgeResult"></div>
+</div>
+
+<script>
+function submitPledge(){
+  const t=document.getElementById('finalReflect').value.trim();
+  const pr=document.getElementById('pledgeResult');
+  if(!t){alert('Please write your reflection first!');return;}
+  pr.style.display='block';
+  pr.innerHTML=`<strong style="color:var(--gold)">✦ Your Pledge Has Been Recorded ✦</strong><br><br>"${t}"<br><br>The UAE was built on the dreams of its people. <strong>Your generation is next.</strong> Keep learning, stay curious, and always contribute to a better, stronger, more innovative UAE. 🇦🇪`;
+  updateProgress(100);
+}
+function updateProgress(val){
+  const fill=document.getElementById('progressFill');
+  const sections=document.querySelectorAll('.section').length;
+  if(val!==undefined){fill.style.width=val+'%';return;}
+  const current=parseInt(fill.style.width)||5;
+  fill.style.width=Math.min(95,current+10)+'%';
+}
+</script>
+
+</div>
